@@ -96,7 +96,7 @@ jobs:
     name: node (${{ matrix.targets.name }})
     steps:
       - name: "ACTIONS: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: "Install: Setup linker"
         uses: ./.github/actions/setup-linker
@@ -128,7 +128,7 @@ jobs:
           cp target/${{ matrix.targets.target }}/release/wbuild/vara-runtime/*.wasm artifact/wbuild/vara-runtime/
 
       - name: "ACTIONS: Upload node and VARA runtime"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: node-and-runtime-release-${{ matrix.targets.target }}
           path: artifact
